@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jeu des allumettes de Melissa Salhi, version jouable.">
+    <title>Jeu des allumettes | Melissa Salhi</title>
+    <link rel="stylesheet" href="finaly.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <style>
+        body.standalone-game-page {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 2rem 1rem;
+            background: radial-gradient(circle at 20% 20%, rgba(0, 255, 255, 0.09), transparent 35%), #000;
+        }
+        .standalone-game-shell {
+            width: min(100%, 680px);
+        }
+        .standalone-game-back {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            margin-bottom: 1rem;
+            color: #00ffff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .standalone-game-back:hover { text-decoration: underline; }
+        .standalone-game-box {
+            width: 100%;
+            max-height: none;
+            transform: none;
+            padding: 2.5rem;
+        }
+        @media (max-width: 600px) {
+            .standalone-game-box { padding: 1.4rem; }
+        }
+    </style>
+</head>
+<body class="standalone-game-page">
+    <main class="standalone-game-shell">
+        <a class="standalone-game-back" href="index.html#Portfolio">
+            <i class="bx bx-arrow-back"></i> Retour au portfolio
+        </a>
+        <section class="game-modal-box standalone-game-box" aria-labelledby="game-title">
+            <div class="game-modal-header">
+                <span class="game-kicker">Démo jouable</span>
+                <h1 id="game-title">Jeu des allumettes</h1>
+                <p>Retire 1 à 3 allumettes. La personne qui prend la dernière gagne.</p>
+            </div>
+            <div class="matchsticks-board">
+                <div class="matchsticks-score">
+                    <span>Allumettes restantes</span>
+                    <strong id="matchsticks-count">21</strong>
+                </div>
+                <div id="matchsticks-pile" class="matchsticks-pile" aria-live="polite"></div>
+                <p id="matchsticks-status" class="matchsticks-status" aria-live="polite">À toi de jouer.</p>
+            </div>
+            <div class="game-options">
+                <label for="matchsticks-mode">Mode de jeu</label>
+                <select id="matchsticks-mode">
+                    <option value="ai">Contre l’ordinateur</option>
+                    <option value="two">Deux joueurs</option>
+                </select>
+            </div>
+            <div class="matchsticks-actions" aria-label="Choisir le nombre d’allumettes">
+                <button type="button" class="take-stick-btn" data-take="1">1</button>
+                <button type="button" class="take-stick-btn" data-take="2">2</button>
+                <button type="button" class="take-stick-btn" data-take="3">3</button>
+            </div>
+            <button type="button" id="restart-matchsticks" class="btn game-restart-btn">
+                <i class="bx bx-reset"></i> Recommencer
+            </button>
+            <a class="game-github-link" href="https://github.com/melissa979/jeu-des-allumettes" target="_blank" rel="noopener noreferrer">
+                <i class="bx bxl-github"></i> Voir le code source Java
+            </a>
+        </section>
+    </main>
+    <script src="matchsticks.js"></script>
+</body>
+</html>
